@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMate | Notebook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#145846"/><path d="M7 10q6 -2 11 2q5 -4 11 -2v15q-6 -2 -11 2q-5 -4 -11 -2zM18 12v15" fill="none" stroke="#e6faad" stroke-width="2"/></svg>StudyMate</strong>
+  <span id="mode">Personal study library</span>
+</header>
+<main hidden>
+  <aside>
+    <h2>My notes <span id="count"></span></h2>
+    <button id="upload">＋ Add documents</button>
+    <input hidden type="file" id="files" accept=".pdf,.txt" multiple>
+    <small>PDF or TXT · 10 MB per file</small>
+    <div id="documents"></div>
+    <button class="link" id="sample">Try sample notes</button>
+    <p id="notice" role="status"></p>
+      <hr>
+    <button class="link" id="history">Question history</button>
+    <button class="link" id="logout">Sign out</button>
+  </aside>
+  <section>
+    <small class="label">STUDY WORKSPACE</small>
+    <h1>What are you studying?</h1>
+    <p id="selection"></p>
+    <form>
+      <textarea required maxlength="500" aria-label="Question" placeholder="Ask a question about your notes…"></textarea>
+      <div class="actions"><small>Ctrl + Enter to ask</small><button id="ask">Ask StudyMate ↗</button></div>
+    </form>
+    <div class="tools">
+      <button id="quiz">Take a quiz</button>
+      <button id="cards">Make flashcards</button>
+    </div>
+    <small>Use the question as a topic, or leave it blank to review the first passages.</small>
+    <p class="privacy">Extracted text stays in your library on this server. When Gemini is enabled, Google receives your question and up to three matching passages.</p>
+    <div aria-live="polite" id="result"></div>
+  </section>
+</main>
+<section id="welcome">
+  <small class="label">YOUR PRIVATE NOTEBOOK</small>
+  <h1>Learn from your notes.</h1>
+  <p>Search across PDFs, check the source and test your recall.</p>
+  <form id="auth">
+    <label>Username<input name="username" required autocomplete="username" pattern="[A-Za-z0-9_\-]{3,32}" placeholder="3–32 letters, digits, _ or -"></label>
+    <label>Password<input name="password" required type="password" minlength="10" autocomplete="current-password" placeholder="At least 10 characters"></label>
+    <div class="actions"><button value="login">Sign in</button><button class="link" value="register">Create account</button></div>
+    <div role="alert" id="authError"></div>
+  </form>
+</section>
+<script defer src="practice.js"></script>
+</body>
+</html>
+
+

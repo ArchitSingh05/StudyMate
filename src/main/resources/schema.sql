@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS accounts (
+    username VARCHAR(32) PRIMARY KEY,
+    password_hash VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS history (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR(32) NOT NULL,
+    question VARCHAR(500) NOT NULL,
+    response CLOB NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS documents (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    username VARCHAR(32) NOT NULL,
+    digest VARCHAR(64) NOT NULL,
+    UNIQUE(username, digest)
+);
+
+CREATE TABLE IF NOT EXISTS passages (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    document_id BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    page_number INT NOT NULL,
+    excerpt CLOB NOT NULL,
+    embedding VARBINARY(4096) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS by_document ON passages(document_id);

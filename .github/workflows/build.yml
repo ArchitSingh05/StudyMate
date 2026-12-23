@@ -1,0 +1,26 @@
+name: Verify StudyMate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -ntp verify
+      - run: docker compose config --quiet
+      - run: docker compose build
+
+      - name: Check container startup
+        run: |
+          docker compose up -d
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:8080/ | grep StudyMate
+      - if: always()
+        run: |
+          docker compose logs
+          docker compose down
