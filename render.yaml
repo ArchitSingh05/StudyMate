@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: studymate-demo
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: SERVER_PORT
+        value: "10000"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Duser.home=/tmp -Xmx192m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -Xss512k"
+      - key: SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE
+        value: 2MB
+      - key: SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE
+        value: 3MB

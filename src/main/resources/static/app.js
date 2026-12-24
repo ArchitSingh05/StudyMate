@@ -183,3 +183,11 @@ $('#auth').onsubmit = async event => {
 
 if (sessionStorage.getItem('token')) openWorkspace();
 
+
+// Free Render instances lose their local library when they restart.
+if (location.hostname.endsWith('.onrender.com')) {
+    const notice = element('p', 'Temporary demo. Use sample notes and a unique password. Accounts, notes and history can disappear on restart.');
+    notice.style.cssText = 'background:#fef3cb;text-align:center;margin:0;padding:12px';
+    $('header').after(notice);
+    $('#files + small').textContent = 'PDF or TXT · 2 MB per file';
+}
